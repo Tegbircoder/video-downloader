@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — ToolHouzz</title>
+  <script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <style>
+    body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);min-height:100svh}
+    .glass{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.5)}
+  </style>
+</head>
+<body class="text-slate-800">
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4 pt-4">
+      <nav class="glass rounded-2xl px-4 py-3 flex items-center justify-between shadow-lg">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 grid place-items-center text-white font-black">T</div>
+          <a href="/" class="font-extrabold text-lg tracking-tight text-slate-900">ToolHouzz</a>
+        </div>
+        <div class="hidden sm:flex items-center gap-4 text-sm">
+          <a href="/privacy" class="text-slate-600 hover:text-slate-900">Privacy</a>
+          <a href="/contact" class="text-slate-600 hover:text-slate-900">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 py-10">
+    <section class="glass rounded-3xl p-6 md:p-8 shadow-2xl">
+      <h1 class="text-3xl md:text-4xl font-black mb-3">About ToolHouzz</h1>
+      <p class="text-slate-700">ToolHouzz is a modern, fast, and clean collection of web tools. We started with a
+        simple video link processor and will continue adding helpful utilities like text-to-speech, plagiarism checks,
+        BMI and mortgage calculators, and classic mini-games.</p>
+      <p class="text-slate-700 mt-3">We are independent and <strong>not affiliated</strong> with Instagram, Meta,
+        YouTube, TikTok, X, Facebook, Pinterest, or any third-party platform. Names and trademarks belong to their
+        respective owners.</p>
+      <p class="text-slate-700 mt-4">Have feedback or feature requests? Email
+        <a class="text-sky-700 underline" href="mailto:support@toolhouzz.com">support@toolhouzz.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="py-10 text-center text-white/85">
+    <p class="text-sm">© <span id="year"></span> ToolHouzz • <a class="underline" href="/terms">Terms</a> • <a class="underline" href="/privacy">Privacy</a></p>
+  </footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body>
+</html>

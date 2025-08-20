@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool Houzz — Download videos instantly</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <style>
+    body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#38bdf8 0%,#8b5cf6 100%)}
+    .glass{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.55)}
+    .stripe{background-image:linear-gradient(45deg,rgba(255,255,255,.25)25%,transparent 25%,transparent 50%,rgba(255,255,255,.25)50%,rgba(255,255,255,.25)75%,transparent 75%,transparent);
+            background-size:1rem 1rem;animation:mv 1s linear infinite}
+    @keyframes mv {from{background-position:0 0} to{background-position:1rem 0}}
+  </style>
+</head>
+<body class="min-h-screen text-slate-800">
+  <!-- Top bar -->
+  <div class="mx-auto max-w-6xl px-4 pt-6">
+    <div class="glass rounded-2xl px-5 py-3 flex items-center justify-between shadow-lg">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 grid place-items-center text-white font-black">T</div>
+        <span class="font-extrabold text-lg tracking-tight">Tool Houzz</span>
+        <span class="hidden sm:inline text-xs text-slate-600 border border-slate-200 rounded-md px-2 py-0.5 ml-2">All-in-one Tools</span>
+      </div>
+      <nav class="hidden sm:flex items-center gap-5 text-sm">
+        <a class="text-slate-600 hover:text-slate-900" href="/about">About</a>
+        <a class="text-slate-600 hover:text-slate-900" href="/tools">Tools</a>
+        <a class="text-slate-600 hover:text-slate-900" href="/privacy">Privacy</a>
+        <a class="text-slate-600 hover:text-slate-900" href="/terms">Terms</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="mx-auto max-w-4xl text-center px-4 mt-8">
+    <h1 class="text-white drop-shadow text-4xl sm:text-6xl font-black leading-tight">Download videos instantly</h1>
+    <p class="text-white/90 mt-4">Paste a link from YouTube Shorts, Instagram, TikTok, X, Facebook or Pinterest. No sign-up. Free forever.</p>
+  </header>
+
+  <!-- Main card -->
+  <main class="mx-auto max-w-5xl px-4 mt-10">
+    <section class="glass rounded-3xl p-6 md:p-8 shadow-2xl">
+      <!-- Logos -->
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-6 mb-6">
+        <div class="text-center"><img class="h-10 w-10 mx-auto" src="/static/logos/instagram.png" alt="Instagram"><div class="text-xs text-slate-600 mt-1">Instagram</div></div>
+        <div class="text-center"><img class="h-10 w-10 mx-auto" src="/static/logos/tiktok.png" alt="TikTok"><div class="text-xs text-slate-600 mt-1">Tiktok</div></div>
+        <div class="text-center"><img class="h-10 w-10 mx-auto" src="/static/logos/pinterest.png" alt="Pinterest"><div class="text-xs text-slate-600 mt-1">Pinterest</div></div>
+        <div class="text-center"><img class="h-10 w-10 mx-auto" src="/static/logos/shorts.png" alt="Shorts"><div class="text-xs text-slate-600 mt-1">Shorts</div></div>
+        <div class="text-center"><img class="h-10 w-10 mx-auto" src="/static/logos/x.png" alt="X"><div class="text-xs text-slate-600 mt-1">X</div></div>
+        <div class="text-center"><img class="h-10 w-10 mx-auto" src="/static/logos/facebook.png" alt="Facebook"><div class="text-xs text-slate-600 mt-1">Facebook</div></div>
+      </div>
+
+      <!-- Input row -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="urlInput" type="text" placeholder="Paste a video URL…"
+               class="flex-1 p-4 rounded-xl border-2 border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400">
+        <button id="infoBtn" class="px-5 py-3 rounded-xl border border-slate-300 bg-white">Get info</button>
+        <button id="downloadBtn" class="px-6 py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-violet-500 to-sky-500">Download</button>
+      </div>
+
+      <!-- Info -->
+      <div id="infoBox" class="hidden mt-4 p-4 rounded-xl border bg-white">
+        <div class="flex gap-4 items-center">
+          <img id="thumb" class="w-24 h-16 object-cover rounded-md border" />
+          <div class="text-sm">
+            <div class="font-semibold" id="titleText"></div>
+            <div class="text-slate-500" id="uploaderText"></div>
+            <div class="text-slate-500" id="extraText"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Downloading UX -->
+      <div id="loadingBox" class="hidden rounded-xl border border-purple-200 bg-purple-50 p-4 mt-4">
+        <div class="flex items-center gap-3">
+          <svg class="animate-spin h-5 w-5 text-purple-600" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4A4 4 0 008 12H4z"></path>
+          </svg>
+          <p class="text-purple-900 font-medium">
+            Preparing download… <span id="elapsed" class="text-purple-700">00:00</span>
+          </p>
+        </div>
+        <div class="w-full h-3 bg-white border border-purple-200 rounded-full overflow-hidden mt-3">
+          <div id="bar" class="h-full bg-purple-500 stripe" style="width:33%"></div>
+        </div>
+        <p id="tip" class="text-sm text-purple-800 mt-3"></p>
+      </div>
+
+      <!-- Errors + link -->
+      <div id="errorBox" class="hidden mt-4 p-3 rounded-lg bg-red-100 text-red-800 text-sm"></div>
+      <a id="downloadLink" class="hidden mt-4 inline-block px-5 py-3 rounded-xl bg-green-600 text-white font-semibold" download>Save file</a>
+    </section>
+  </main>
+
+  <footer class="mx-auto max-w-6xl px-4 py-10 text-white/85">
+    <div class="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+      <p>© <span id="year"></span> Tool Houzz • <a class="underline" href="/privacy">Privacy</a> • <a class="underline" href="/terms">Terms</a> • <a class="underline" href="/dmca">DMCA</a></p>
+      <p class="text-xs">Not affiliated with Instagram, Meta, YouTube, TikTok, X, Facebook, or Pinterest.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const urlInput=document.getElementById('urlInput');
+    const infoBtn=document.getElementById('infoBtn');
+    const dlBtn=document.getElementById('downloadBtn');
+    const infoBox=document.getElementById('infoBox');
+    const thumb=document.getElementById('thumb');
+    const titleT=document.getElementById('titleText');
+    const uploaderT=document.getElementById('uploaderText');
+    const extraT=document.getElementById('extraText');
+    const errBox=document.getElementById('errorBox');
+    const dlLink=document.getElementById('downloadLink');
+
+    // Engaging “waiting” UI
+    const loadingBox=document.getElementById('loadingBox');
+    const elapsed=document.getElementById('elapsed');
+    const bar=document.getElementById('bar');
+    const tip=document.getElementById('tip');
+    const tips=[
+      "Tip: Best quality merge needs FFmpeg installed.",
+      "Keep this tab open while we prepare your file.",
+      "Longer videos can take a bit more time.",
+      "You can preview with ‘Get info’ before downloading."
+    ];
+    let tipIdx=0,t0=0,timer1=null,timer2=null;
+    function startUX(){
+      errBox.classList.add('hidden');
+      dlLink.classList.add('hidden');
+      loadingBox.classList.remove('hidden');
+      t0=Date.now();
+      tip.textContent=tips[0];
+      timer1=setInterval(()=>{ // elapsed timer
+        const s=Math.floor((Date.now()-t0)/1000);
+        const mm=String(Math.floor(s/60)).padStart(2,'0');
+        const ss=String(s%60).padStart(2,'0');
+        elapsed.textContent=`${mm}:${ss}`;
+      },1000);
+      timer2=setInterval(()=>{ tipIdx=(tipIdx+1)%tips.length; tip.textContent=tips[tipIdx]; },2500);
+    }
+    function stopUX(){
+      loadingBox.classList.add('hidden');
+      clearInterval(timer1); clearInterval(timer2);
+    }
+
+    function showErr(msg){ errBox.textContent=msg; errBox.classList.remove('hidden'); }
+    function clearErr(){ errBox.classList.add('hidden'); errBox.textContent=''; }
+
+    infoBtn.addEventListener('click', async ()=>{
+      clearErr(); infoBox.classList.add('hidden');
+      const url=urlInput.value.trim();
+      if(!url) return showErr('Please paste a URL.');
+      try{
+        const r=await fetch('/api/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+        const j=await r.json();
+        if(!r.ok||!j.success) throw new Error(j.error||'Failed to get info');
+        const i=j.info;
+        titleT.textContent=i.title||'Untitled';
+        uploaderT.textContent=i.uploader?`By ${i.uploader}`:'';
+        extraT.textContent=`${i.platform} • ${i.view_count||0} views`;
+        thumb.src=i.thumbnail||'';
+        infoBox.classList.remove('hidden');
+      }catch(e){ showErr(e.message||String(e)); }
+    });
+
+    dlBtn.addEventListener('click', async ()=>{
+      clearErr(); dlLink.classList.add('hidden');
+      const url=urlInput.value.trim();
+      if(!url) return showErr('Please paste a URL.');
+      dlBtn.disabled=true; dlBtn.textContent='Working…';
+      startUX();
+      try{
+        const r=await fetch('/api/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+        if(!r.ok){
+          let msg='Download failed';
+          try{ const j=await r.json(); if(j&&j.error) msg=j.error; }catch{}
+          throw new Error(msg);
+        }
+        const blob=await r.blob();
+        const objURL=URL.createObjectURL(blob);
+        dlLink.href=objURL; dlLink.download='video'; dlLink.classList.remove('hidden');
+      }catch(e){ showErr(e.message||String(e)); }
+      finally{ stopUX(); dlBtn.disabled=false; dlBtn.textContent='Download'; }
+    });
+  </script>
+</body>
+</html>

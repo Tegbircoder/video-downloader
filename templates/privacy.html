@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — ToolHouzz</title>
+  <script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <style>
+    body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);min-height:100svh}
+    .glass{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.5)}
+  </style>
+</head>
+<body class="text-slate-800">
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4 pt-4">
+      <nav class="glass rounded-2xl px-4 py-3 flex items-center justify-between shadow-lg">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 grid place-items-center text-white font-black">T</div>
+          <a href="/" class="font-extrabold text-lg tracking-tight text-slate-900">ToolHouzz</a>
+        </div>
+        <div class="hidden sm:flex items-center gap-4 text-sm">
+          <a href="/terms" class="text-slate-600 hover:text-slate-900">Terms</a>
+          <a href="/cookies" class="text-slate-600 hover:text-slate-900">Cookies</a>
+          <a href="/contact" class="text-slate-600 hover:text-slate-900">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 py-10">
+    <section class="glass rounded-3xl p-6 md:p-8 shadow-2xl">
+      <h1 class="text-3xl md:text-4xl font-black mb-1">Privacy Policy</h1>
+      <p class="text-sm text-slate-500 mb-6">Last updated: <span id="date"></span></p>
+
+      <h2 class="font-bold text-lg mt-2">Overview</h2>
+      <p class="text-slate-700">Your privacy matters. This policy explains what information we process when you use ToolHouzz
+        and how we use it. We design our tools to work with minimal data.</p>
+
+      <h2 class="font-bold text-lg mt-6">Information we may process</h2>
+      <ul class="list-disc ml-5 text-slate-700 space-y-2">
+        <li><strong>Basic logs:</strong> IP address, device/browser type, timestamps, and error logs to keep the Service secure and reliable.</li>
+        <li><strong>Usage data:</strong> Aggregated analytics (e.g., pages used, feature usage) to improve performance.</li>
+        <li><strong>Contact data:</strong> If you email us or submit a form, we receive the info you provide (e.g., email, message).</li>
+      </ul>
+
+      <h2 class="font-bold text-lg mt-6">What we generally don’t do</h2>
+      <ul class="list-disc ml-5 text-slate-700 space-y-2">
+        <li>No account required for the core tools.</li>
+        <li>No selling of personal data.</li>
+        <li>No persistent personal profiles.</li>
+      </ul>
+
+      <h2 class="font-bold text-lg mt-6">Cookies & advertising</h2>
+      <p class="text-slate-700">We may use cookies for basic functionality (e.g., remembering preferences) and to measure traffic.
+        We also work with third-party ad partners (e.g., PropellerAds, Adsterra, others). These partners may set cookies or use device
+        identifiers to deliver and measure ads according to their own policies. You can manage cookies in your browser settings or via
+        any consent tools we provide.</p>
+
+      <h2 class="font-bold text-lg mt-6">Data retention</h2>
+      <p class="text-slate-700">Server logs and analytics are kept only as long as needed for security, troubleshooting, or improvement,
+        and then deleted or anonymized unless a longer period is required by law.</p>
+
+      <h2 class="font-bold text-lg mt-6">Your choices</h2>
+      <ul class="list-disc ml-5 text-slate-700 space-y-2">
+        <li>Block or clear cookies in your browser.</li>
+        <li>Contact us to request deletion of information you sent to us (e.g., messages).</li>
+        <li>Opt out of interest-based ads with providers where available.</li>
+      </ul>
+
+      <h2 class="font-bold text-lg mt-6">Children</h2>
+      <p class="text-slate-700">The Service is not directed to children under the age required by local law for online consent.
+        If you believe a child has provided personal information, please contact us to remove it.</p>
+
+      <h2 class="font-bold text-lg mt-6">Changes</h2>
+      <p class="text-slate-700">We may update this policy as our Service evolves. The “Last updated” date shows the latest revision.
+        Continued use after changes means you accept the updated policy.</p>
+
+      <h2 class="font-bold text-lg mt-6">Contact</h2>
+      <p class="text-slate-700">Questions about privacy? Email
+        <a class="text-sky-700 underline" href="mailto:privacy@toolhouzz.com">privacy@toolhouzz.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="py-10 text-center text-white/85">
+    <p class="text-sm">© <span id="year"></span> ToolHouzz • <a class="underline" href="/terms">Terms</a> • <a class="underline" href="/cookies">Cookies</a></p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('date').textContent=new Date().toLocaleDateString();
+  </script>
+</body>
+</html>
